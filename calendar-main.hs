@@ -1,7 +1,13 @@
 import Data.Time.Calendar
+import Data.List
 
 data InputCommand =
- AddEvent | AboutEvent | AboutDate | AboutPlace | Invalid | Quit deriving (Show, Eq)
+ AddEvent {name :: String, place :: String, date :: String} |
+ AboutEvent {name :: String} |
+ AboutDate {date :: String} |
+ AboutPlace {place :: String} |
+ Invalid |
+ Quit deriving (Show, Eq)
 
 -- gets a list beginning after left bracket
 -- returns elements before right bracket
@@ -15,37 +21,41 @@ parseAddEvent input
  | placeLength < 1 = Invalid
  | length (drop (2 + eventLength + 4 + placeLength) input) /= 3 = Invalid -- required words after place
  | take 2 (drop (2 + eventLength + 4 + placeLength) input) /= ["]", "on"] = Invalid
- | otherwise = AddEvent
+ | otherwise = AddEvent {name = eventString, place = placeString, date = last input}
  where
   eventLength = length eventName
   eventName = bracketContents (drop 2 input)
+  eventString = intercalate " " eventName
   placeLength = length placeName
   placeName = bracketContents (drop (2 + eventLength + 4) input)
+  placeString = intercalate " " placeName
 
 -- first 4 words where checked in getCommand
 parseAboutEvent input
  | eventLength >= 1 &&
    length input == 4 + (eventLength) + 1 &&
-   last input == "]" = AboutEvent
+   last input == "]" = AboutEvent {name = eventString}
  | otherwise = Invalid
  where
   eventLength = length eventName
   eventName = bracketContents (drop 4 input)
+  eventString = intercalate " " eventName
   
 -- first 3 words where checked in getCommand
 parseAboutDate input
- | length input == 4 = AboutDate
+ | length input == 4 = AboutDate {date = last input}
  | otherwise = Invalid
   
 -- first 4 words were checked in getCommand
 parseAboutPlace input
  | placeLength >= 1 &&
    length input == 4 + (placeLength) + 1 &&
-   last input == "]" = AboutPlace
+   last input == "]" = AboutPlace {place = placeString}
  | otherwise = Invalid
  where
   placeLength = length placeName
   placeName = bracketContents (drop 4 input)
+  placeString = intercalate " " placeName
 
 inputCommand input = command
  where
