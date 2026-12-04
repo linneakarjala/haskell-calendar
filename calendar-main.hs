@@ -16,6 +16,16 @@ parseAboutEvent input
  where
   bracketLength = length brackets
   brackets = bracketContents (drop 4 input)
+  
+-- 4 first words were checked in getCommand
+parseAboutPlace input
+ | bracketLength >= 1 &&
+   length input == 4 + (bracketLength) + 1 &&
+   last input == "]" = AboutPlace
+ | otherwise = Invalid
+ where
+  bracketLength = length brackets
+  brackets = bracketContents (drop 4 input)
 
 inputCommand input = command
  where
@@ -27,7 +37,7 @@ inputCommand input = command
    -- | head input == "Event" = parseAddEvent input
    | take 4 input == ["Tell", "me", "about", "["] = parseAboutEvent input
    -- | take 3 input == ["What", "happens" "near"] = parseAboutDate input
-   -- | take 3 input == ["What", "happens", "at"] = parseAboutPlace input
+   | take 4 input == ["What", "happens", "at", "["] = parseAboutPlace input
    | otherwise = Invalid
 
 eventLoop =
