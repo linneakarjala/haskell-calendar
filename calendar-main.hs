@@ -1,9 +1,44 @@
+import Data.Time.Calendar
+
+data InputCommand =
+ AddEvent | AboutEvent | AboutDate | AboutPlace | Invalid | Quit deriving (Show, Eq)
+
+-- gets a list beginning after left bracket
+-- returns elements before right bracket
+bracketContents list = takeWhile (/= "]") list
+
+-- 4 first words where checked in getCommand
+parseAboutEvent input
+ | bracketLength >= 1 &&
+   length input == 4 + (bracketLength) + 1 &&
+   last input == "]" = AboutEvent
+ | otherwise = Invalid
+ where
+  bracketLength = length brackets
+  brackets = bracketContents (drop 4 input)
+
+inputCommand input = command
+ where
+  command = getCommand (words input)
+  getCommand [] = Invalid
+  getCommand ["Quit"] = Quit
+  getCommand input
+   | length input < 4 = Invalid
+   -- | head input == "Event" = parseAddEvent input
+   | take 4 input == ["Tell", "me", "about", "["] = parseAboutEvent input
+   -- | take 3 input == ["What", "happens" "near"] = parseAboutDate input
+   -- | take 3 input == ["What", "happens", "at"] = parseAboutPlace input
+   | otherwise = Invalid
+
 eventLoop =
  do
   input <- getLine
   putStrLn ("> " ++ input)
-  if input == "Quit"
+  let command = inputCommand input
+  if command == Quit
    then do putStrLn "Bye"
-   else do eventLoop
+   else do
+    putStrLn (show command)
+    eventLoop
    
 main = eventLoop
