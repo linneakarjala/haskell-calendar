@@ -7,6 +7,21 @@ data InputCommand =
 -- returns elements before right bracket
 bracketContents list = takeWhile (/= "]") list
 
+-- first 2 words were checked in getCommand
+parseAddEvent input
+ | eventLength < 1 = Invalid
+ | length (drop (2 + eventLength) input) < 8 = Invalid -- required words after event name
+ | take 4 (drop (2 + eventLength) input) /= ["]", "happens", "at", "["] = Invalid
+ | placeLength < 1 = Invalid
+ | length (drop (2 + eventLength + 4 + placeLength) input) /= 3 = Invalid -- required words after place
+ | take 2 (drop (2 + eventLength + 4 + placeLength) input) /= ["]", "on"] = Invalid
+ | otherwise = AddEvent
+ where
+  eventLength = length eventName
+  eventName = bracketContents (drop 2 input)
+  placeLength = length placeName
+  placeName = bracketContents (drop (2 + eventLength + 4) input)
+
 -- first 4 words where checked in getCommand
 parseAboutEvent input
  | eventLength >= 1 &&
@@ -39,7 +54,7 @@ inputCommand input = command
   getCommand ["Quit"] = Quit
   getCommand input
    | length input < 4 = Invalid
-   -- | head input == "Event" = parseAddEvent input
+   | take 2 input == ["Event", "["] = parseAddEvent input
    | take 4 input == ["Tell", "me", "about", "["] = parseAboutEvent input
    | take 3 input == ["What", "happens", "near"] = parseAboutDate input
    | take 4 input == ["What", "happens", "at", "["] = parseAboutPlace input
