@@ -9,28 +9,28 @@ bracketContents list = takeWhile (/= "]") list
 
 -- first 4 words where checked in getCommand
 parseAboutEvent input
- | bracketLength >= 1 &&
-   length input == 4 + (bracketLength) + 1 &&
+ | eventLength >= 1 &&
+   length input == 4 + (eventLength) + 1 &&
    last input == "]" = AboutEvent
  | otherwise = Invalid
  where
-  bracketLength = length brackets
-  brackets = bracketContents (drop 4 input)
-  
--- first 4 words were checked in getCommand
-parseAboutPlace input
- | bracketLength >= 1 &&
-   length input == 4 + (bracketLength) + 1 &&
-   last input == "]" = AboutPlace
- | otherwise = Invalid
- where
-  bracketLength = length brackets
-  brackets = bracketContents (drop 4 input)
+  eventLength = length eventName
+  eventName = bracketContents (drop 4 input)
   
 -- first 3 words where checked in getCommand
 parseAboutDate input
  | length input == 4 = AboutDate
  | otherwise = Invalid
+  
+-- first 4 words were checked in getCommand
+parseAboutPlace input
+ | placeLength >= 1 &&
+   length input == 4 + (placeLength) + 1 &&
+   last input == "]" = AboutPlace
+ | otherwise = Invalid
+ where
+  placeLength = length placeName
+  placeName = bracketContents (drop 4 input)
 
 inputCommand input = command
  where
