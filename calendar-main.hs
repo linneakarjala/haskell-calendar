@@ -1,4 +1,4 @@
-import Data.Time.Calendar
+import Calendar
 import Data.List
 
 data InputCommand =
@@ -70,15 +70,25 @@ inputCommand input = command
    | take 4 input == ["What", "happens", "at", "["] = parseAboutPlace input
    | otherwise = Invalid
 
-eventLoop =
- do
+-- returns the response string and the updated calendar
+handleAddEvent name place date calendar =
+ if eventExists name calendar
+  then ("Event already exists", calendar)
+ else if not (validDate date)
+  then ("Bad date", calendar)
+ else ("Ok", newCalendar)
+  where newCalendar = addEvent name place date calendar
+ 
+eventLoop calendar = do
   input <- getLine
   putStrLn ("> " ++ input)
   let command = inputCommand input
-  if command == Quit
-   then do putStrLn "Bye"
-   else do
-    putStrLn (show command)
-    eventLoop
+  case command of
+   (AddEvent name place date) -> do
+    let (string, newCalendar) = handleAddEvent name place date calendar
+    putStrLn string
+    eventLoop newCalendar
+   Quit -> do putStrLn "Bye"
+   _ -> do eventLoop calendar
    
-main = eventLoop
+main = eventLoop emptyCalendar

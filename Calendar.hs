@@ -1,3 +1,6 @@
+module Calendar
+(emptyCalendar, validDate, eventExists, addEvent, searchByName, searchByPlace, searchByDate) where
+
 import qualified Data.Map as Map
 import Data.Time.Calendar
 import Data.Time.Format
