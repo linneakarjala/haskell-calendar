@@ -11,3 +11,11 @@ validDate dateString = just (maybeDay dateString)
  where
   just (Just date) = True
   just Nothing = False
+  
+stringToDate string = extractDate (maybeDay string)
+ where
+  extractDate (Just date) = date
+
+createEvent name place dateString = Event {name = name, place = place, date = date}
+ where
+  date = stringToDate dateString
