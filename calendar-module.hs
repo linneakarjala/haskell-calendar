@@ -34,3 +34,12 @@ searchByPlace placename calendar = Map.elems filteredCalendar
  where
   filteredCalendar = Map.filter rightPlace calendar
   rightPlace event = place event == placename
+  
+--return list of Events that are within one week of date
+searchByDate dateString calendar = Map.elems filteredCalendar
+ where
+  filteredCalendar = Map.filter inDateRange calendar
+  inDateRange event = date event >= firstDate && date event <= lastDate
+  firstDate = addDays (-7) searchedDate
+  lastDate = addDays 7 searchedDate
+  searchedDate = stringToDate dateString
