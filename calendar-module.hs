@@ -3,6 +3,9 @@ import Data.Time.Calendar
 import Data.Time.Format
 
 data Event = Event {name :: String, place :: String, date :: Day} deriving (Show, Read)
+type Name = String
+type Calendar = Map.Map Name Event
+emptyCalendar = Map.empty
 
 maybeDay :: String -> Maybe Day
 maybeDay string = parseTimeM True defaultTimeLocale "%Y-%-m-%-d" string
@@ -16,6 +19,9 @@ stringToDate string = extractDate (maybeDay string)
  where
   extractDate (Just date) = date
 
-createEvent name place dateString = Event {name = name, place = place, date = date}
+eventExists name calendar = Map.member name calendar
+
+addEvent name place dateString calendar = Map.insert name event calendar
  where
+  event = Event {name = name, place = place, date = date}
   date = stringToDate dateString
