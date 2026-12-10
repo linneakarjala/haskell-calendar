@@ -25,3 +25,5 @@ addEvent name place dateString calendar = Map.insert name event calendar
  where
   event = Event {name = name, place = place, date = date}
   date = stringToDate dateString
+  
+searchByName name calendar = Map.lookup name calendar
