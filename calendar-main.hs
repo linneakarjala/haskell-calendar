@@ -78,16 +78,30 @@ handleAddEvent name place date calendar =
   then ("Bad date", calendar)
  else ("Ok", newCalendar)
   where newCalendar = addEvent name place date calendar
+  
+-- returns the response string
+handleAboutEvent name calendar =
+ case searchByName name calendar of
+  Nothing -> "I do not know of such event"
+  Just event -> eventString
+   where
+    eventString = "Event [ " ++ name ++ " ] happens at [ " ++ place ++ " ] on " ++ show (date)
+    place = getEventPlace event
+    date = getEventDate event
  
 eventLoop calendar = do
   input <- getLine
   putStrLn ("> " ++ input)
   let command = inputCommand input
   case command of
-   (AddEvent name place date) -> do
+   AddEvent name place date -> do
     let (string, newCalendar) = handleAddEvent name place date calendar
     putStrLn string
     eventLoop newCalendar
+   AboutEvent name -> do
+    let string = handleAboutEvent name calendar
+    putStrLn string
+    eventLoop calendar
    Quit -> do putStrLn "Bye"
    _ -> do eventLoop calendar
    
