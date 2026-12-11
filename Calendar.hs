@@ -5,6 +5,7 @@ module Calendar
 import qualified Data.Map as Map
 import Data.Time.Calendar
 import Data.Time.Format
+import Data.List
 
 data Event = Event {name :: String, place :: String, date :: Day} deriving (Show, Read)
 type Name = String
@@ -45,10 +46,14 @@ searchByPlace place calendar = Map.elems filteredCalendar
   rightPlace event = getEventPlace event == place
   
 --return list of Events that are within one week of date
-searchByDate dateString calendar = Map.elems filteredCalendar
+searchByDate dateString calendar = sortBy dateOrder (Map.elems filteredCalendar)
  where
   filteredCalendar = Map.filter inDateRange calendar
   inDateRange event = getEventDate event >= firstDate && getEventDate event <= lastDate
   firstDate = addDays (-7) searchedDate
   lastDate = addDays 7 searchedDate
   searchedDate = stringToDate dateString
+  dateOrder event1 event2
+   | getEventDate event1 < getEventDate event2 = LT
+   | getEventDate event1 > getEventDate event2 = GT
+   | getEventDate event1 == getEventDate event2 = compare (getEventName event1) (getEventName event2)
