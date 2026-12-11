@@ -10,6 +10,11 @@ type Name = String
 type Calendar = Map.Map Name Event
 emptyCalendar = Map.empty
 
+-- getters for clarity
+getEventName event = name event
+getEventPlace event = place event
+getEventDate event = date event
+
 maybeDay :: String -> Maybe Day
 maybeDay string = parseTimeM True defaultTimeLocale "%Y-%-m-%-d" string
 
@@ -33,16 +38,16 @@ addEvent name place dateString calendar = Map.insert name event calendar
 searchByName name calendar = Map.lookup name calendar
 
 -- return list of Events
-searchByPlace placename calendar = Map.elems filteredCalendar
+searchByPlace place calendar = Map.elems filteredCalendar
  where
   filteredCalendar = Map.filter rightPlace calendar
-  rightPlace event = place event == placename
+  rightPlace event = getEventPlace event == place
   
 --return list of Events that are within one week of date
 searchByDate dateString calendar = Map.elems filteredCalendar
  where
   filteredCalendar = Map.filter inDateRange calendar
-  inDateRange event = date event >= firstDate && date event <= lastDate
+  inDateRange event = getEventDate event >= firstDate && getEventDate event <= lastDate
   firstDate = addDays (-7) searchedDate
   lastDate = addDays 7 searchedDate
   searchedDate = stringToDate dateString
