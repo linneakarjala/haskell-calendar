@@ -87,14 +87,20 @@ handleAboutEvent name calendar =
    where
     eventString = "Event [ " ++ name ++ " ] happens at [ " ++ place ++ " ] on " ++ show (date)
     place = getEventPlace event
-    date = getEventDate event
-    
+    date = getEventDate event    
+
 --returns a response string containing line breaks
 handleAboutDate date calendar =
  if not (validDate date)
   then "Bad date\n"
- else
-  case searchByDate date calendar of
+ else dateOrPlaceOutput searchByDate date calendar
+       
+-- returns a response string containing line breaks
+handleAboutPlace place calendar = dateOrPlaceOutput searchByPlace place calendar
+
+-- creates string of events with line breaks
+dateOrPlaceOutput searchFunction key calendar =
+ case searchFunction key calendar of
    [] -> "Nothing that i know of\n"
    events -> eventStrings events
     where
@@ -104,6 +110,7 @@ handleAboutDate date calendar =
        name = getEventName event
        place = getEventPlace event
        date = getEventDate event
+ 
  
 eventLoop calendar = do
   input <- getLine
@@ -120,6 +127,10 @@ eventLoop calendar = do
     eventLoop calendar
    AboutDate date -> do
     let string = handleAboutDate date calendar
+    putStr string
+    eventLoop calendar
+   AboutPlace place -> do
+    let string = handleAboutPlace place calendar
     putStr string
     eventLoop calendar
    Quit -> do putStrLn "Bye"
