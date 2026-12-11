@@ -133,7 +133,9 @@ eventLoop calendar = do
     let string = handleAboutPlace place calendar
     putStr string
     eventLoop calendar
+   Invalid -> do
+    putStrLn "I do not understand that"
+    eventLoop calendar
    Quit -> do putStrLn "Bye"
-   _ -> do eventLoop calendar
    
 main = eventLoop emptyCalendar
