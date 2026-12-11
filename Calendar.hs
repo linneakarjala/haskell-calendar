@@ -54,6 +54,5 @@ searchByDate dateString calendar = sortBy dateOrder (Map.elems filteredCalendar)
   lastDate = addDays 7 searchedDate
   searchedDate = stringToDate dateString
   dateOrder event1 event2
-   | getEventDate event1 < getEventDate event2 = LT
-   | getEventDate event1 > getEventDate event2 = GT
    | getEventDate event1 == getEventDate event2 = compare (getEventName event1) (getEventName event2)
+   | otherwise = compare (getEventDate event1) (getEventDate event2)
