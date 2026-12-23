@@ -1,5 +1,5 @@
 # Event calendar
-This is a simplified calendar, implemented for the **COMP.CS.130 Functional Programming** course at Tampere University. The program code is written entirely by me.  
+This is a simplified calendar, implemented for the **COMP.CS.130 Functional Programming** course at Tampere University in 2026. The program code is written entirely by me.  
   
 The calendar contains events with a name, place and date. Events can be added to the calendar, and queries can be done using an event name, place or date.  
 ## Program inputs
@@ -16,7 +16,10 @@ Prints all events happening at the given place.
 ### Quit  
 Exits the program. Capital Q is required.  
 ## Running the program
-- Install ghc, including ghci  
+**Prerequisites**  
+- ghc, including ghci
+
+**Build and run**  
 - Clone the repository  
 - In the repository folder, run
 ```
